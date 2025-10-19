@@ -1,0 +1,136 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stress-test-suite"
+version = "0.1.0"
+description = "A comprehensive stress testing framework for evaluating system performance"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Stress Test Suite Team", email = "team@example.com"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "click>=8.0.0",
+    "pydantic>=1.8.0",
+    "PyYAML>=6.0",
+    "requests>=2.25.0",
+    "aiohttp>=3.8.0",
+    "fastapi>=0.75.0",
+    "uvicorn>=0.17.0",
+    "pandas>=1.3.0",
+    "numpy>=1.21.0",
+    "prometheus-client>=0.13.0",
+    "python-dotenv>=0.19.0",
+    "structlog>=21.1.0",
+    "rich>=12.0.0",
+    "typer>=0.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.18.0",
+    "pytest-cov>=3.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "isort>=5.10.0",
+    "pre-commit>=2.17.0",
+]
+load-testing = [
+    "locust>=2.8.0",
+]
+chaos-engineering = [
+    "chaostoolkit>=1.24.0",
+]
+
+[project.scripts]
+stress-test = "src.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/example/stress-test-suite"
+Repository = "https://github.com/example/stress-test-suite"
+Documentation = "https://stress-test-suite.readthedocs.io"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+known_first_party = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --strict-markers --strict-config"
+testpaths = [
+    "tests",
+]
+python_files = [
+    "test_*.py",
+    "*_test.py",
+]
+python_classes = [
+    "Test*",
+]
+python_functions = [
+    "test_*",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
